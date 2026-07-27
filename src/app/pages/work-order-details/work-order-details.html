@@ -1,0 +1,18 @@
+<div class="work-order-details-container">
+	<h1>Work Order Details</h1>
+
+	<div *ngIf="workOrder; else noData">
+		<p><strong>ID:</strong> {{ workOrder.id }}</p>
+		<p><strong>Order No:</strong> {{ workOrder.orderNo }}</p>
+		<p><strong>Creation Date:</strong> {{ workOrder.creationDate }}</p>
+		<p><strong>Customer Name:</strong> {{ workOrder.customerName }}</p>
+		<p><strong>Customer Mobile:</strong> {{ workOrder.customerMobile }}</p>
+		<p><strong>Customer Email:</strong> {{ workOrder.customerEmail }}</p>
+		<p><strong>Proposed Date:</strong> {{ workOrder.proposedDate }}</p>
+		<p><strong>Status:</strong> {{ workOrder.status }}</p>
+	</div>
+
+	<ng-template #noData>
+		<p>No work order data found.</p>
+	</ng-template>
+</div>

@@ -1,0 +1,56 @@
+<div class="orders-container">
+  <div class="orders-header">
+    <div>
+      <p class="eyebrow">Orders</p>
+      <h1>All Work Orders</h1>
+      <p class="subtitle">A live view of every task returned from the API.</p>
+    </div>
+
+    <a routerLink="/create-work-order" class="primary-link">Create New Order</a>
+  </div>
+<p>Loading = {{ isLoading }}</p>
+  <div class="table-card">
+  <div *ngIf="isLoading" class="state-box">Loading orders...</div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state-box error-state">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && orders.length === 0" class="state-box">
+    No orders found.
+  </div>
+
+  <div class="table-wrapper" *ngIf="!isLoading && !errorMessage && orders.length > 0">
+    <table>
+      <thead>
+          <tr>
+            <th>Order No</th>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Proposed Date</th>
+            <th>Created</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td class="order-no">{{ order.orderNo }}</td>
+            <td>{{ order.customerName }}</td>
+            <td>{{ order.customerMobile }}</td>
+            <td>{{ order.customerEmail || '-' }}</td>
+            <td>{{ order.proposedDate | date:'mediumDate' }}</td>
+            <td>{{ order.creationDate | date:'mediumDate' }}</td>
+            <td>
+              <span class="status-badge">{{ order.status }}</span>
+            </td>
+          </tr>
+        </tbody>
+    </table>
+  </div>
+</div>
+    
+
+    
+  </div>
+</div>

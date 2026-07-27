@@ -1,0 +1,59 @@
+<div class="work-order-container">
+
+  <h1>Create Work Order</h1>
+
+  <form #form="ngForm" (ngSubmit)="createWorkOrder(form)">
+
+    <div class="form-group">
+      <label>Customer Name</label>
+
+      <input type="text" name="customerName" [(ngModel)]="workOrder.customerName" required
+        pattern="^[A-Za-z\s]$" #customerName="ngModel">
+
+      <small class="error" *ngIf="customerName.invalid && customerName.touched">
+        Customer Name must contain English letters only
+      </small>
+
+    </div>
+
+
+    <div class="form-group">
+      <label>Customer Mobile</label>
+
+      <input type="text" name="customerMobile" [(ngModel)]="workOrder.customerMobile" (input)="onlyNumbers($event)"
+        maxlength="11" required pattern="^[0-9]{11}$" #customerMobile="ngModel">
+
+      <small class="error" *ngIf="customerMobile.invalid && customerMobile.touched">
+        Mobile number must be exactly 11 digits
+      </small>
+
+    </div>
+
+
+    <div class="form-group">
+      <label>Customer Email</label>
+
+      <input type="email" name="customerEmail" [(ngModel)]="workOrder.customerEmail">
+
+    </div>
+
+
+    <div class="form-group">
+      <label>Proposed Date</label>
+
+      <input type="date" name="proposedDate" [(ngModel)]="workOrder.proposedDate" required #proposedDate="ngModel">
+
+      <small class="error" *ngIf="proposedDate.invalid && proposedDate.touched">
+        Proposed Date is required
+      </small>
+
+    </div>
+
+
+    <button type="submit" [disabled]="form.invalid">
+      Create Work Order
+    </button>
+
+  </form>
+
+</div>
