@@ -1,1 +1,50 @@
 <p>orders-list works!</p>
+
+
+<h1>Work Orders</h1>
+
+
+<table border="1">
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Customer Name</th>
+    <th>Mobile</th>
+    <th>Email</th>
+    <th>Date</th>
+</tr>
+</thead>
+
+
+<tbody>
+
+<tr *ngFor="let order of orders">
+
+<td>
+{{order.id}}
+</td>
+
+<td>
+{{order.customerName}}
+</td>
+
+<td>
+{{order.customerMobile}}
+</td>
+
+<td>
+{{order.customerEmail}}
+</td>
+
+<td>
+{{order.proposedDate}}
+</td>
+
+
+</tr>
+
+</tbody>
+
+
+</table>
