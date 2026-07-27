@@ -30,15 +30,8 @@ export class WorkOrderService {
     );
   }
 
-  getAllTasks(): Observable<TaskResponse[]> {
-    return this.http.get<unknown>(this.apiUrl).pipe(
-      map(response => this.normalizeTasksResponse(response))
-    );
-  }
 
-  getAllWorkOrders(): Observable<TaskResponse[]> {
-    return this.getAllTasks();
-  }
+
 
   private normalizeTasksResponse(response: unknown): TaskResponse[] {
     if (Array.isArray(response)) {
