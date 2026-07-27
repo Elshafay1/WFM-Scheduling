@@ -8,7 +8,7 @@
       <label>Customer Name</label>
 
       <input type="text" name="customerName" [(ngModel)]="workOrder.customerName" required
-        pattern="^[A-Za-z\s]$" #customerName="ngModel">
+        pattern="^[A-Za-z\s]*$" #customerName="ngModel">
 
       <small class="error" *ngIf="customerName.invalid && customerName.touched">
         Customer Name must contain English letters only
