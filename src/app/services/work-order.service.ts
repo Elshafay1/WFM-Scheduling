@@ -19,9 +19,17 @@ export interface TaskResponse {
 })
 export class WorkOrderService {
 
-  private apiUrl = 'http://localhost/api/tasks';
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = 'http://localhost:8080/api/tasks';
+
+  constructor(private http: HttpClient) { }
+
+
+  getAllOrders() {
+    return this.http.get<any[]>(this.apiUrl);
+  }
+
+
 
   createWorkOrder(workOrder: any) {
     return this.http.post(
@@ -29,9 +37,6 @@ export class WorkOrderService {
       workOrder
     );
   }
-
-
-
 
   private normalizeTasksResponse(response: unknown): TaskResponse[] {
     if (Array.isArray(response)) {
