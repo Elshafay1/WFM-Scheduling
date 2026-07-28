@@ -5,11 +5,12 @@ import { OrdersList } from './pages/orders-list/orders-list';
 
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'orders-list', pathMatch: 'full' },
+
+  { path: 'orders-list', component: OrdersList },
   { path: 'create-work-order', component: CreateWorkOrder },
   { path: 'work-order-details', component: WorkOrderDetails },
-  {
-    path: 'orders-list',
-    component: OrdersList
-  }
 
+  // Optional: redirect any unknown routes
+  { path: '**', redirectTo: 'orders-list' }
 ];
